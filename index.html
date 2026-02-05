@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karla 💘 Be My Valentine?</title>
+
+  <!-- Cute font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe0ec, #ffd1e6);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #c2185b;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff;
+      padding: 48px 32px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+      max-width: 360px;
+      width: 90%;
+      animation: popIn 0.6s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.4rem;
+    }
+
+    p {
+      margin-top: 8px;
+      margin-bottom: 32px;
+      font-size: 1.1rem;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      padding: 14px 26px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      font-weight: 600;
+    }
+
+    #yesBtn {
+      background: #ff4d8d;
+      color: white;
+      box-shadow: 0 6px 14px rgba(255, 77, 141, 0.4);
+    }
+
+    #noBtn {
+      background: #fff;
+      color: #c2185b;
+      border: 2px solid #ff80ab;
+    }
+
+    .success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: popIn 0.6s ease;
+    }
+
+    .success h1 {
+      font-size: 2.5rem;
+    }
+
+    .success p {
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="questionCard">
+    <h1>Karla 💘</h1>
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 😇</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <div class="card success" id="successCard">
+    <h1>YAYYYY 💖</h1>
+    <p>
+      Karla, you just made my heart so happy 🥺<br><br>
+      You’re officially my Valentine 😌💘
+    </p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionCard = document.getElementById("questionCard");
+    const successCard = document.getElementById("successCard");
+
+    let yesScale = 1;
+    let noScale = 1;
+
+    noBtn.addEventListener("click", () => {
+      noScale -= 0.15;
+      yesScale += 0.2;
+
+      noBtn.style.transform = `scale(${Math.max(noScale, 0.2)})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      if (noScale <= 0.25) {
+        noBtn.textContent = "😶";
+        noBtn.disabled = true;
+        noBtn.style.opacity = "0.4";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      questionCard.style.display = "none";
+      successCard.style.display = "flex";
+
+      // Confetti burst 🎉
+      confetti({
+        particleCount: 180,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      // Extra celebration
+      setTimeout(() => {
+        confetti({
+          particleCount: 120,
+          spread: 100,
+          origin: { y: 0.4 }
+        });
+      }, 400);
+    });
+  </script>
+
+</body>
+</html>
